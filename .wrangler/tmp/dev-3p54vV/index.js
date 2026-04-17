@@ -1,7 +1,7 @@
 var __defProp = Object.defineProperty;
 var __name = (target, value) => __defProp(target, "name", { value, configurable: true });
 
-// .wrangler/tmp/bundle-5KthUX/checked-fetch.js
+// .wrangler/tmp/bundle-Hy8IO5/checked-fetch.js
 var urls = /* @__PURE__ */ new Set();
 function checkURL(request, init) {
   const url = request instanceof URL ? request : new URL(
@@ -2228,9 +2228,10 @@ var posts_default = [
   {
     filename: "hello-world",
     title: "Hello World",
-    date: "2026-04-17T17:28:35.090Z",
-    content: '<h1>Hello World</h1>\n<p>\u56FE\u7247\u6D4B\u8BD51\n<img src="https://img.alicdn.com/imgextra/i3/O1CN01fYUK1A2DSypDTXtPg_!!2215249208609-2-fleamarket.png" alt="alt text"></p>\n',
-    excerpt: "Hello World\r\n\r\n\u56FE\u7247\u6D4B\u8BD51"
+    date: "2026-04-17T17:44:35.264Z",
+    content: '<h1>Hello World</h1>\n<p>2222\n\u56FE\u7247\u6D4B\u8BD51111\n<img src="https://img.alicdn.com/imgextra/i3/O1CN01fYUK1A2DSypDTXtPg_!!2215249208609-2-fleamarket.png" alt="alt text"></p>\n',
+    excerpt: "Hello World 2222 \u56FE\u7247\u6D4B\u8BD51111",
+    coverImage: "https://img.alicdn.com/imgextra/i3/O1CN01fYUK1A2DSypDTXtPg_!!2215249208609-2-fleamarket.png"
   }
 ];
 
@@ -2247,7 +2248,8 @@ app.get("/api/posts", (c) => {
     filename: post.filename,
     title: post.title,
     date: post.date,
-    excerpt: post.excerpt
+    excerpt: post.excerpt,
+    coverImage: post.coverImage
   }));
   return c.json({
     total: posts_default.length,
@@ -2313,7 +2315,7 @@ var jsonError = /* @__PURE__ */ __name(async (request, env, _ctx, middlewareCtx)
 }, "jsonError");
 var middleware_miniflare3_json_error_default = jsonError;
 
-// .wrangler/tmp/bundle-5KthUX/middleware-insertion-facade.js
+// .wrangler/tmp/bundle-Hy8IO5/middleware-insertion-facade.js
 var __INTERNAL_WRANGLER_MIDDLEWARE__ = [
   middleware_ensure_req_body_drained_default,
   middleware_miniflare3_json_error_default
@@ -2345,7 +2347,7 @@ function __facade_invoke__(request, env, ctx, dispatch, finalMiddleware) {
 }
 __name(__facade_invoke__, "__facade_invoke__");
 
-// .wrangler/tmp/bundle-5KthUX/middleware-loader.entry.ts
+// .wrangler/tmp/bundle-Hy8IO5/middleware-loader.entry.ts
 var __Facade_ScheduledController__ = class ___Facade_ScheduledController__ {
   constructor(scheduledTime, cron, noRetry) {
     this.scheduledTime = scheduledTime;

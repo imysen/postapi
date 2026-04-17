@@ -44,18 +44,17 @@ if (fs.existsSync(postsDir)) {
     const imageMatches = Array.from(mdContent.matchAll(/!\[.*?\]\((.*?)\)/g));
     const coverImage = imageMatches.length > 0 ? imageMatches[0][1] : null;
 
-    // Create a plain text excerpt (preserving newlines)
+    // Create a plain text excerpt (removing all newlines)
     const plainText = mdContent
-      // 1. 将图片语法: ![alt](url) 替换为 "[图片]"，保留一点占位提示
-      .replace(/!\[.*?\]\(.*?\)/g, '[图片]')
+      // 1. 移除图片语法: ![alt](url)
+      .replace(/!\[.*?\]\(.*?\)/g, '')
       // 2. 移除链接语法并保留链接文字: [text](url) -> text
       .replace(/\[(.*?)\]\(.*?\)/g, '$1')
       // 3. 移除其它 Markdown 标记符号 (标题、加粗、斜体、列表、引用)
       .replace(/[#*>_\-`]/g, '')
-      // 4. 将连续的空格变为空格 (保留换行符)
-      .replace(/[ \t]+/g, ' ')
-      // 5. 压缩多余的空行
-      .replace(/\n{3,}/g, '\n\n')
+      // 4. 强制移除所有的换行、回车、不可见制表符等，替换为单空格
+      .replace(/[\r\n]+/g, ' ')
+      .replace(/\s+/g, ' ')
       .trim();
     
     // 如果超过设定的长度，则截断并补充省略号

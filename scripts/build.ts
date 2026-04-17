@@ -17,6 +17,7 @@ interface Post {
   date: string;
   content: string;
   excerpt: string;
+  coverImage: string | null;
 }
 
 const posts: Post[] = [];
@@ -39,10 +40,21 @@ if (fs.existsSync(postsDir)) {
       ? marked.parse(mdContent) as string
       : mdContent;
 
+    // 提取文章中的第一张图片作为封面图 (coverImage) 返回给列表 API
+    const imageMatches = Array.from(mdContent.matchAll(/!\[.*?\]\((.*?)\)/g));
+    const coverImage = imageMatches.length > 0 ? imageMatches[0][1] : null;
+
     // Create a plain text excerpt (preserving newlines)
     const plainText = mdContent
-      .replace(/[#*>_\-\[\]()!]/g, '')
+      // 1. 将图片语法: ![alt](url) 替换为 "[图片]"，保留一点占位提示
+      .replace(/!\[.*?\]\(.*?\)/g, '[图片]')
+      // 2. 移除链接语法并保留链接文字: [text](url) -> text
+      .replace(/\[(.*?)\]\(.*?\)/g, '$1')
+      // 3. 移除其它 Markdown 标记符号 (标题、加粗、斜体、列表、引用)
+      .replace(/[#*>_\-`]/g, '')
+      // 4. 将连续的空格变为空格 (保留换行符)
       .replace(/[ \t]+/g, ' ')
+      // 5. 压缩多余的空行
       .replace(/\n{3,}/g, '\n\n')
       .trim();
     
@@ -56,7 +68,8 @@ if (fs.existsSync(postsDir)) {
       title,
       date,
       content,
-      excerpt
+      excerpt,
+      coverImage
     });
   }
 }

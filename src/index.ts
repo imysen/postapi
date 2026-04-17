@@ -26,7 +26,8 @@ app.get('/api/posts', (c) => {
     filename: post.filename,
     title: post.title,
     date: post.date,
-    excerpt: post.excerpt
+    excerpt: post.excerpt,
+    coverImage: post.coverImage
   }));
 
   return c.json({

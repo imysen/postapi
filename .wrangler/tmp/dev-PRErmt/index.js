@@ -1,7 +1,7 @@
 var __defProp = Object.defineProperty;
 var __name = (target, value) => __defProp(target, "name", { value, configurable: true });
 
-// .wrangler/tmp/bundle-xvNnar/checked-fetch.js
+// .wrangler/tmp/bundle-DTkzMi/checked-fetch.js
 var urls = /* @__PURE__ */ new Set();
 function checkURL(request, init) {
   const url = request instanceof URL ? request : new URL(
@@ -2215,6 +2215,8 @@ var cors = /* @__PURE__ */ __name((options) => {
 var config = {
   // 每页返回的文章数量
   pageSize: 20,
+  // 列表返回时的摘要截取长度
+  excerptLength: 150,
   // 文章内容返回格式: 'html' 或 'markdown'
   returnFormat: "html",
   // 在本地存放 Markdown 文件的文件夹名
@@ -2226,9 +2228,9 @@ var posts_default = [
   {
     filename: "hello-world",
     title: "Hello World",
-    date: "2026-04-17T17:00:03.727Z",
-    content: "<h1>Hello World</h1>\n<p>\u8FD9\u662F\u7B2C\u4E00\u7BC7\u6587\u7AE0\u6D4B\u8BD5\u3002</p>\n<p>\u4E00\u5207\u90FD\u662F<strong>\u9759\u6001</strong>\u81EA\u52A8\u6784\u5EFA\u7684\uFF01\u6CA1\u6709\u6570\u636E\u5E93\uFF0C\u6CA1\u6709\u8BF7\u6C42\u9650\u5236\uFF01</p>\n<p>\u8FD9\u91CC\u662F\u4E00\u4E2A\u6D4B\u8BD5\uFF01\uFF01</p>\n",
-    excerpt: "Hello World \u8FD9\u662F\u7B2C\u4E00\u7BC7\u6587\u7AE0\u6D4B\u8BD5\u3002 \u4E00\u5207\u90FD\u662F \u9759\u6001 \u81EA\u52A8\u6784\u5EFA\u7684\uFF01\u6CA1\u6709\u6570\u636E\u5E93\uFF0C\u6CA1\u6709\u8BF7\u6C42\u9650\u5236\uFF01 \u8FD9\u91CC\u662F\u4E00\u4E2A\u6D4B\u8BD5\uFF01\uFF01..."
+    date: "2026-04-17T17:28:35.090Z",
+    content: '<h1>Hello World</h1>\n<p>\u56FE\u7247\u6D4B\u8BD51\n<img src="https://img.alicdn.com/imgextra/i3/O1CN01fYUK1A2DSypDTXtPg_!!2215249208609-2-fleamarket.png" alt="alt text"></p>\n',
+    excerpt: "Hello World\r\n\r\n\u56FE\u7247\u6D4B\u8BD51"
   }
 ];
 
@@ -2311,7 +2313,7 @@ var jsonError = /* @__PURE__ */ __name(async (request, env, _ctx, middlewareCtx)
 }, "jsonError");
 var middleware_miniflare3_json_error_default = jsonError;
 
-// .wrangler/tmp/bundle-xvNnar/middleware-insertion-facade.js
+// .wrangler/tmp/bundle-DTkzMi/middleware-insertion-facade.js
 var __INTERNAL_WRANGLER_MIDDLEWARE__ = [
   middleware_ensure_req_body_drained_default,
   middleware_miniflare3_json_error_default
@@ -2343,7 +2345,7 @@ function __facade_invoke__(request, env, ctx, dispatch, finalMiddleware) {
 }
 __name(__facade_invoke__, "__facade_invoke__");
 
-// .wrangler/tmp/bundle-xvNnar/middleware-loader.entry.ts
+// .wrangler/tmp/bundle-DTkzMi/middleware-loader.entry.ts
 var __Facade_ScheduledController__ = class ___Facade_ScheduledController__ {
   constructor(scheduledTime, cron, noRetry) {
     this.scheduledTime = scheduledTime;

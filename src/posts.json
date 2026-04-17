@@ -2,8 +2,9 @@
   {
     "filename": "hello-world",
     "title": "Hello World",
-    "date": "2026-04-17T17:00:03.727Z",
-    "content": "<h1>Hello World</h1>\n<p>这是第一篇文章测试。</p>\n<p>一切都是<strong>静态</strong>自动构建的！没有数据库，没有请求限制！</p>\n<p>这里是一个测试！！</p>\n",
-    "excerpt": "Hello World\r\n\r\n这是第一篇文章测试。\r\n\r\n一切都是静态自动构建的！没有数据库，没有请求限制！\r\n\r\n这里是一个测试！！"
+    "date": "2026-04-17T17:28:35.090Z",
+    "content": "<h1>Hello World</h1>\n<p>图片测试1\n<img src=\"https://img.alicdn.com/imgextra/i3/O1CN01fYUK1A2DSypDTXtPg_!!2215249208609-2-fleamarket.png\" alt=\"alt text\"></p>\n",
+    "excerpt": "Hello World\r\n\r\n图片测试1\r\n[图片]",
+    "coverImage": "https://img.alicdn.com/imgextra/i3/O1CN01fYUK1A2DSypDTXtPg_!!2215249208609-2-fleamarket.png"
   }
 ]

@@ -1,0 +1,8 @@
+name = "postapi"
+main = "src/index.ts"
+compatibility_date = "2024-04-18"
+
+# Optional: Add simple custom build step inside wrangler (Wrangler will run this before deploy and before dev)
+[build]
+command = "pnpm run build"
+watch_dir = "posts"
